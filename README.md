@@ -1,6 +1,6 @@
 # Studio Panels
 
-[ferrebar/studio-panels](https://pkg.ferron-lang.dev/@ferrebar/studio-panels) · `anvil add ferrebar/studio-panels`
+This example now lives in [ferrebar/studio](https://github.com/ferrebar/studio/tree/main/panels).
 
 Four dockable panel bodies built with [ui_kit](https://github.com/ferrebar/ui-kit). The package is
 pure Ferron and uses `draw`, `ui` and `ui_kit`.

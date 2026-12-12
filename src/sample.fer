@@ -443,12 +443,38 @@ pub(pkg) fn render(p: Panels, cx: mut View[Msg], theme: Kit, width: Int, height:
   } else {
     inner
   }
-  let art_h = if short {
-    76
-  } else if p.kit==0 {
+  // Reduce the cover before making a medium-height panel scroll.
+  // Keep the controls reachable on a 2x display with a system titlebar.
+  let natural = if p.kit==0 {
     inner * 100 / 213
   } else {
     inner * 100 / 240
+  }
+  var room = height - 2 * (border + padding)
+  if p.kit==0 {
+    let rows = ["name", "wave", "time", "play", "volume"]
+    let sizes = [42, 32, 32, 44, 26]
+    for i in 0..rows.len() {
+      if p.visible(rows[i]) {
+        room -= sizes[i] + gap
+      }
+    }
+  } else if p.home {
+    room -= 36 + gap
+  } else {
+    if p.visible("chapter") {
+      room -= 23 + gap
+    }
+    for k in ["resume", "save", "gear", "leave"] {
+      if p.visible(k) {
+        room -= 36 + gap
+      }
+    }
+  }
+  let art_h = if short {
+    76
+  } else {
+    natural.min(room.max(76))
   }
   let shadow = if p.dark {
     alpha(rgb(0x0d0a23), 0.40f32)

@@ -307,3 +307,17 @@ fn hover() -> Unit {
     expect.equal(p.hover_part(3, 211, 438), false)
   }
 }
+
+#[test("at 2x laptop heights the art shrinks before transport or menu controls scroll")]
+fn small_screen() -> Unit {
+  var p = Panels.new()
+  var ui: Surface[Msg] = Surface.new()
+  for kit in [0, 2] {
+    p.switch_kit(kit)
+    for height in [366, 374, 388, 404, 438] {
+      layout(mut ui, p, "sample", 426, height)
+      let stage = ui.inspect("/sample/stage").expect_some("stage")
+      expect.equal(stage.bounds.h<=f(height) + 1.0f32, true)
+    }
+  }
+}

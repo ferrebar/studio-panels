@@ -5,7 +5,7 @@ root = "."
 source = "."
 name = "studio_panels"
 version = "0.1.0"
-fingerprint = "fnv1a64:28bd6c325ffd6884"
+fingerprint = "fnv1a64:c535f31a61072334"
 
 [packages.dependencies]
 draw = "../draw"
@@ -31,7 +31,7 @@ draw = "../draw"
 source = "../ui_kit"
 name = "ui_kit"
 version = "0.1.0"
-fingerprint = "fnv1a64:920d780c009826b2"
+fingerprint = "fnv1a64:2e1ce86aa8f8a3e7"
 
 [packages.dependencies]
 draw = "../draw"

@@ -84,15 +84,15 @@ fn cover(p: Panels, cx: mut View[Msg], t: Kit, w: Int, h: Int, game: Bool) -> Un
     art,
     Style.new().absolute((w - image_w) / 2, (h - image_h) / 2).width(image_w).height(image_h)
   )
-  cx.name("Солнце над горным озером")
+  cx.name("Sun over a mountain lake")
   if game {
     let color = rgb(0x11142a)
     let title = if p.home {
-      "Горный перевал"
+      "Mountain Pass"
     } else if p.running {
-      "Игра идёт"
+      "Playing"
     } else {
-      "Пауза"
+      "Pause"
     }
     cx.stack("shade", Style.new().fill().gradient(alpha(color, 0.0f32), alpha(color, 0.50f32)))
     cx.end()
@@ -132,13 +132,13 @@ fn gain(p: Panels, cx: mut View[Msg], t: Kit, w: Int, player: Bool) -> Unit {
       Icon.Muted
     }
     let title = if value>0.0f32 {
-      "Выключить звук"
+      "Mute"
     } else {
-      "Включить звук"
+      "Unmute"
     }
     media(mut cx, t, "mute", title, symbol, 26, 17, t.ink, Msg.Mute, false)
   }
-  t.range(mut cx, "level", "Громкость", value, volume, width.max(24), 20)
+  t.range(mut cx, "level", "Volume", value, volume, width.max(24), 20)
   cx.label("{percent}%", t.text().size(12).ink(t.dim).w(Length.Fit))
   if player {
     highlight(p, mut cx, "volume", 4)
@@ -177,9 +177,9 @@ fn track(p: Panels, cx: mut View[Msg], t: Kit, w: Int, short: Bool) -> Unit {
       Icon.Heart
     }
     let title = if liked {
-      "Убрать из избранного"
+      "Remove from favorites"
     } else {
-      "В избранное"
+      "Add to favorites"
     }
     media(
       mut cx,
@@ -219,7 +219,7 @@ fn track(p: Panels, cx: mut View[Msg], t: Kit, w: Int, short: Bool) -> Unit {
     let duration = p.duration()
     let size = t.text().ink(t.dim).size(11)
     cx.column("time", Style.new())
-    t.range(mut cx, "position", "Позиция", p.position, seek, w, 17)
+    t.range(mut cx, "position", "Position", p.position, seek, w, 17)
     cx.row("times", Style.new().height(15))
     cx.label(time(scale(p.position, duration)), size.w(grow()))
     cx.label(time(duration), size.w(Length.Fit))
@@ -239,9 +239,9 @@ fn track(p: Panels, cx: mut View[Msg], t: Kit, w: Int, short: Bool) -> Unit {
       Icon.Play
     }
     let title = if p.playing {
-      "Пауза"
+      "Pause"
     } else {
-      "Воспроизвести"
+      "Play"
     }
     cx.row("play", Style.new().center().height(d).gap(if w<170 {
       8
@@ -252,7 +252,7 @@ fn track(p: Panels, cx: mut View[Msg], t: Kit, w: Int, short: Bool) -> Unit {
       mut cx,
       t,
       "previous",
-      "Предыдущий",
+      "Previous",
       Icon.Previous,
       32,
       19,
@@ -261,7 +261,7 @@ fn track(p: Panels, cx: mut View[Msg], t: Kit, w: Int, short: Bool) -> Unit {
       false
     )
     media(mut cx, t, "play", title, symbol, d, 20, rgb(0xffffff), Msg.Play, true)
-    media(mut cx, t, "next", "Следующий", Icon.Next, 32, 19, t.ink, Msg.Next, false)
+    media(mut cx, t, "next", "Next", Icon.Next, 32, 19, t.ink, Msg.Next, false)
     highlight(p, mut cx, "play", 4)
     cx.end()
   }
@@ -279,15 +279,15 @@ fn settings(p: Panels, cx: mut View[Msg], theme: Kit, w: Int, short: Bool) -> Un
   }
   if p.visible("user") {
     cx.column("user", Style.new().gap(gap))
-    t.label(mut cx, "Имя профиля")
-    t.input(mut cx, "input", "Имя профиля", p.profile, 32, edit)
+    t.label(mut cx, "Profile name")
+    t.input(mut cx, "input", "Profile name", p.profile, 32, edit)
     highlight(p, mut cx, "user", 4)
     cx.end()
   }
   if p.visible("mode") {
     cx.column("mode", Style.new().gap(gap))
-    t.label(mut cx, "Качество")
-    let labels = ["Низкое", "Среднее", "Высокое"]
+    t.label(mut cx, "Quality")
+    let labels = ["Low", "Medium", "High"]
     var options: List[Item[Msg]] = []
     for i in 0..3 {
       options.push(Item[Msg].new("{i}", labels[i], Msg.Quality(i)))
@@ -306,20 +306,20 @@ fn settings(p: Panels, cx: mut View[Msg], theme: Kit, w: Int, short: Bool) -> Un
   }
   if p.visible("gain") {
     cx.column("gain", Style.new().gap(gap))
-    t.label(mut cx, "Громкость")
+    t.label(mut cx, "Volume")
     gain(p, mut cx, t, w, false)
     highlight(p, mut cx, "gain", 4)
     cx.end()
   }
   if p.visible("alerts") {
     cx.stack("alerts", Style.new())
-    t.toggle(mut cx, "value", "Уведомления", p.alerts, Msg.Alerts)
+    t.toggle(mut cx, "value", "Notifications", p.alerts, Msg.Alerts)
     highlight(p, mut cx, "alerts", t.radius)
     cx.end()
   }
   if p.visible("hints") {
     cx.stack("hints", Style.new())
-    t.toggle(mut cx, "value", "Подсказки", p.hints, Msg.Hints)
+    t.toggle(mut cx, "value", "Hints", p.hints, Msg.Hints)
     highlight(p, mut cx, "hints", t.radius)
     cx.end()
   }
@@ -327,7 +327,7 @@ fn settings(p: Panels, cx: mut View[Msg], theme: Kit, w: Int, short: Bool) -> Un
     cx.stack("apply", Style.new())
     cx.button(
       "save",
-      "Сохранить",
+      "Save",
       Msg.Apply,
       t.action(true).height(if short {
         30
@@ -352,20 +352,20 @@ fn game(p: Panels, cx: mut View[Msg], t: Kit, w: Int, short: Bool) -> Unit {
     36
   })
   if p.home {
-    cx.button("start", "Начать игру", Msg.Resume, primary)
+    cx.button("start", "Start game", Msg.Resume, primary)
     return
   }
   if p.visible("chapter") {
     cx.row("chapter", Style.new().height(23).align(Align.Center).gap(4))
     cx.label(
-      "Горный перевал",
+      "Mountain Pass",
       t.text().size(if w<185 {
         11
       } else {
         13
       }).w(grow())
     )
-    cx.label("Глава 03", t.text().w(Length.Fit).size(12).ink(t.dim))
+    cx.label("Chapter 03", t.text().w(Length.Fit).size(12).ink(t.dim))
     highlight(p, mut cx, "chapter", 4)
     cx.end()
   }
@@ -374,9 +374,9 @@ fn game(p: Panels, cx: mut View[Msg], t: Kit, w: Int, short: Bool) -> Unit {
     cx.button(
       "press",
       if p.running {
-        "На паузу"
+        "Pause"
       } else {
-        "Продолжить"
+        "Resume"
       },
       Msg.Resume,
       primary
@@ -386,19 +386,19 @@ fn game(p: Panels, cx: mut View[Msg], t: Kit, w: Int, short: Bool) -> Unit {
   }
   if p.visible("save") {
     cx.stack("save", Style.new())
-    cx.button("press", "Сохранить игру", Msg.Save, secondary)
+    cx.button("press", "Save game", Msg.Save, secondary)
     highlight(p, mut cx, "save", t.radius)
     cx.end()
   }
   if p.visible("gear") {
     cx.stack("gear", Style.new())
-    cx.button("press", "Настройки", Msg.Settings, secondary)
+    cx.button("press", "Settings", Msg.Settings, secondary)
     highlight(p, mut cx, "gear", t.radius)
     cx.end()
   }
   if p.visible("leave") {
     cx.stack("leave", Style.new())
-    cx.button("press", "Выйти в меню", Msg.Leave, secondary)
+    cx.button("press", "Exit to menu", Msg.Leave, secondary)
     highlight(p, mut cx, "leave", t.radius)
     cx.end()
   }
@@ -500,7 +500,7 @@ pub(pkg) fn render(p: Panels, cx: mut View[Msg], theme: Kit, width: Int, height:
     }
   }
   if count==0 && !p.home {
-    cx.label("Нет компонентов", t.text().ink(t.dim).height(30))
+    cx.label("No components", t.text().ink(t.dim).height(30))
   } else {
     if split {
       cx.row("compact", Style.new().gap(14).align(Align.Center))

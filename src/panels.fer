@@ -97,9 +97,9 @@ fn parts(p: Panels, cx: mut View[Msg], kit: Kit, width: Int, height: Int) -> Uni
     16
   }
   let labels = [
-    ["КОНТЕНТ", "УПРАВЛЕНИЕ"],
-    ["ПРОФИЛЬ", "ПАРАМЕТРЫ"],
-    ["СЦЕНА", "ДЕЙСТВИЯ"],
+    ["CONTENT", "CONTROLS"],
+    ["PROFILE", "OPTIONS"],
+    ["SCENE", "ACTIONS"],
   ]
   let rows = entries(p.kit)
   cx.column("list", kit.text().width(width.min(420)).padding(pad, g.pad))
@@ -150,7 +150,7 @@ fn parts(p: Panels, cx: mut View[Msg], kit: Kit, width: Int, height: Int) -> Uni
 }
 
 fn swatches(p: Panels, cx: mut View[Msg], t: Kit, w: Int, compact: Bool) -> Unit {
-  let names = ["Фиолетовый", "Синий", "Зелёный", "Оранжевый", "Розовый"]
+  let names = ["Purple", "Blue", "Green", "Orange", "Pink"]
   let active = p.looks[p.kit].hue
   let limit = if compact {
     18
@@ -238,7 +238,7 @@ fn look(p: Panels, cx: mut View[Msg], theme: Kit, width: Int, h: Int) -> Unit {
   }).gap(gap))
   if inline {
     cx.row("title", Style.new().height(28).align(Align.Center).gap(8))
-    t.label(mut cx, "Заголовок")
+    t.label(mut cx, "Title")
     cx.field("text", appearance.title, 20, rename, t.input_style().w(grow()).height(28))
   } else {
     cx.column("title", Style.new().gap(if compact {
@@ -246,7 +246,7 @@ fn look(p: Panels, cx: mut View[Msg], theme: Kit, width: Int, h: Int) -> Unit {
     } else {
       8
     }))
-    t.label(mut cx, "Заголовок")
+    t.label(mut cx, "Title")
     cx.field(
       "text",
       appearance.title,
@@ -259,12 +259,12 @@ fn look(p: Panels, cx: mut View[Msg], theme: Kit, width: Int, h: Int) -> Unit {
       })
     )
   }
-  cx.name("Заголовок")
+  cx.name("Title")
   cx.end()
   if inline {
     let width = (inner - 64).min(190)
     cx.row("accent", Style.new().height(26).align(Align.Center).gap(8))
-    cx.label("Акцент", t.text().w(grow()))
+    cx.label("Accent", t.text().w(grow()))
     swatches(p, mut cx, t, width, true)
   } else {
     cx.column("accent", Style.new().gap(if compact {
@@ -272,7 +272,7 @@ fn look(p: Panels, cx: mut View[Msg], theme: Kit, width: Int, h: Int) -> Unit {
     } else {
       5
     }))
-    t.label(mut cx, "Акцент")
+    t.label(mut cx, "Accent")
     swatches(p, mut cx, t, inner, compact)
   }
   cx.end()
@@ -280,7 +280,7 @@ fn look(p: Panels, cx: mut View[Msg], theme: Kit, width: Int, h: Int) -> Unit {
     mut cx,
     t,
     "radius",
-    "Скругление",
+    "Radius",
     inner,
     appearance.radius,
     ratio(appearance.radius, 28),
@@ -291,7 +291,7 @@ fn look(p: Panels, cx: mut View[Msg], theme: Kit, width: Int, h: Int) -> Unit {
     mut cx,
     t,
     "padding",
-    "Отступ",
+    "Padding",
     inner,
     appearance.padding,
     ratio(appearance.padding - 6, 18),
@@ -305,7 +305,7 @@ fn look(p: Panels, cx: mut View[Msg], theme: Kit, width: Int, h: Int) -> Unit {
   }))
   cx.stack("divider", Style.new().height(1).surface(t.rule))
   cx.end()
-  t.toggle(mut cx, "motion", "Анимация", appearance.motion, Msg.Animate)
+  t.toggle(mut cx, "motion", "Animation", appearance.motion, Msg.Animate)
   cx.end()
   cx.end()
 }

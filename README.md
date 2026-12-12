@@ -1,9 +1,11 @@
 # Studio Panels
 
-Four dockable panel bodies built with [ui_kit](../ui_kit). The package is
-pure Ferron and uses sibling dependencies `../draw`, `../ui` and `../ui_kit`.
+[ferrebar/studio-panels](https://pkg.ferron-lang.dev/@ferrebar/studio-panels) · `anvil add ferrebar/studio-panels`
+
+Four dockable panel bodies built with [ui_kit](https://github.com/ferrebar/ui-kit). The package is
+pure Ferron and uses `draw`, `ui` and `ui_kit`.
 A single `Panels` value supplies the player, profile settings and pause menu
-previews in Russian. It keeps independent appearance and component visibility
+previews. It keeps independent appearance and component visibility
 for each kit.
 
 ## Host integration

@@ -32,7 +32,7 @@ pub(pkg) struct Look {
 }
 
 fn kit_title(i: Int) -> String {
-  let titles = ["Плеер", "Настройки", "Меню игры"]
+  let titles = ["Player", "Settings", "Game menu"]
   return titles[i]
 }
 
@@ -89,7 +89,7 @@ impl Panels {
       looks: [look(0), look(1), look(2)],
       art: 1,
       liked: [false, false, false],
-      profile: "Алекс",
+      profile: "Alex",
       quality: 1,
       alerts: true,
       hints: false,
@@ -144,11 +144,11 @@ impl Panels {
     return source.code(self)
   }
   pub fn track_title(self) -> String {
-    let names = ["После заката", "Белые ночи", "Дальний свет"]
+    let names = ["After Sunset", "White Nights", "Distant Light"]
     return names[self.track]
   }
   pub fn artist(self) -> String {
-    let artists = ["Северный берег", "Линия горизонта", "Тихая вода"]
+    let artists = ["North Shore", "Skyline", "Still Water"]
     return artists[self.track]
   }
   pub fn gain(self) -> f32 {
@@ -196,9 +196,9 @@ impl Panels {
           }
           self.looks[i].hidden = hidden
           self.status = if visible {
-            "{item.title} · вне панели"
+            "{item.title} · hidden"
           } else {
-            "{item.title} · на панели"
+            "{item.title} · visible"
           }
           break
         }
@@ -227,9 +227,9 @@ impl Panels {
           self.position = 0.0f32
         }
         self.status = if self.playing {
-          "Воспроизведение · {self.track_title()}"
+          "Playing · {self.track_title()}"
         } else {
-          "Пауза"
+          "Pause"
         }
       }
       Like => self.liked[self.track] = !self.liked[self.track]
@@ -262,7 +262,7 @@ impl Panels {
       Hints => self.hints = !self.hints
       Apply => {
         let name = if self.profile.is_empty() {
-          "Гость"
+          "Guest"
         } else {
           self.profile
         }
@@ -275,26 +275,26 @@ impl Panels {
             volume: self.volume
           }
         )
-        self.status = "Профиль · {name} · сохранено"
+        self.status = "Profile · {name} · saved"
       }
       Resume => {
         self.running = !self.running
         self.home = false
         self.status = if self.running {
-          "Игра продолжается"
+          "Game resumed"
         } else {
-          "Пауза"
+          "Pause"
         }
       }
       Save => {
         self.saved_game = true
-        self.status = "Глава 03 · сохранено"
+        self.status = "Chapter 03 · saved"
       }
       Settings => self.switch_kit(1)
       Leave => {
         self.running = false
         self.home = true
-        self.status = "Главное меню"
+        self.status = "Main menu"
       }
     }
   }
@@ -327,28 +327,28 @@ fn part(id: String, title: String, symbol: Icon) -> PartInfo {
 pub(pkg) fn entries(kit: Int) -> List[PartInfo] {
   return match kit {
     0 => [
-      part("art", "Обложка", Icon.Image),
-      part("name", "Название", Icon.Type),
-      part("wave", "Волна", Icon.Music),
-      part("time", "Прогресс", Icon.Timer),
-      part("play", "Кнопки", Icon.CirclePlay),
-      part("volume", "Громкость", Icon.Volume),
+      part("art", "Cover", Icon.Image),
+      part("name", "Title", Icon.Type),
+      part("wave", "Waveform", Icon.Music),
+      part("time", "Progress", Icon.Timer),
+      part("play", "Buttons", Icon.CirclePlay),
+      part("volume", "Volume", Icon.Volume),
     ]
     1 => [
-      part("user", "Имя", Icon.Profile),
-      part("mode", "Качество", Icon.Arrange),
-      part("gain", "Громкость", Icon.Properties),
-      part("alerts", "Уведомления", Icon.Bell),
-      part("hints", "Подсказки", Icon.Chat),
-      part("apply", "Сохранить", Icon.Check),
+      part("user", "Name", Icon.Profile),
+      part("mode", "Quality", Icon.Arrange),
+      part("gain", "Volume", Icon.Properties),
+      part("alerts", "Notifications", Icon.Bell),
+      part("hints", "Hints", Icon.Chat),
+      part("apply", "Save", Icon.Check),
     ]
     _ => [
-      part("scene", "Пейзаж", Icon.Mountain),
-      part("chapter", "Глава", Icon.Flag),
-      part("resume", "Продолжить", Icon.Play),
-      part("save", "Сохранение", Icon.Save),
-      part("gear", "Настройки", Icon.Settings),
-      part("leave", "Выйти", Icon.Leave),
+      part("scene", "Landscape", Icon.Mountain),
+      part("chapter", "Chapter", Icon.Flag),
+      part("resume", "Resume", Icon.Play),
+      part("save", "Save", Icon.Save),
+      part("gear", "Settings", Icon.Settings),
+      part("leave", "Quit", Icon.Leave),
     ]
   }
 }
